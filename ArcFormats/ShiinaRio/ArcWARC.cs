@@ -165,7 +165,12 @@ namespace GameRes.Formats.ShiinaRio // 椎名里緒
             uint unpacked_size = LittleEndian.ToUInt32 (enc_data, 4);
             if (warc.Decoder.WarcVersion > 110)
             {
+                // the signature is stored XORed with the unpacked size; archives packed again by
+                // other tools (fan translations) may store it as it is, which the engine reads too
+                uint plain = sig;
                 sig ^= (unpacked_size ^ 0x82AD82) & 0xFFFFFF;
+                if (!IsPackedSignature (sig) && IsPackedSignature (plain))
+                    sig = plain;
                 if (0 != (wentry.Flags & 0x80000000u)) // encrypted entry
                     warc.Decoder.Decrypt (enc_data, 8, entry.Size-8);
                 if (warc.Decoder.ExtraCrypt != null)
@@ -200,6 +205,12 @@ namespace GameRes.Formats.ShiinaRio // 椎名里緒
                 }
             }
             return new BinMemoryStream (unpacked, entry.Name);
+        }
+
+        static bool IsPackedSignature (uint sig)
+        {
+            sig &= 0xFFFFFF;
+            return 0x314859 == sig || 0x4b5059 == sig || 0x5a4c59 == sig; // 'YH1', 'YPK', 'YLZ'
         }
 
         delegate void UnpackMethod (byte[] input, byte[] output);
