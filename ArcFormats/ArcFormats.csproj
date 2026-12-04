@@ -1081,6 +1081,7 @@
     <Compile Include="Zyx\ArcBDF.cs" />
     <Compile Include="Zyx\ImageMTL.cs" />
     <Compile Include="Zyx\ImageSPL.cs" />
+    <Compile Include="ZestoStudio\ArcZestoStudio.cs" />
     <EmbeddedResource Include="Strings\arcStrings.zh-Hans.resx" />
     <Compile Include="Seraphim\ArcSeraph.cs" />
     <Compile Include="ArcSPack.cs" />
