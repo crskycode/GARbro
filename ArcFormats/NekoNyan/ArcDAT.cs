@@ -367,7 +367,7 @@ namespace GameRes.Formats.NekoNyan
                 string fileName;
                 try
                 {
-                    fileName = StrictUtf8.GetString(rawFileNamesData.Slice(expectedOff, end - expectedOff).ToArray()).ToLower();
+                    fileName = StrictUtf8.GetString(rawFileNamesData.Slice(expectedOff, end - expectedOff).ToArray());
                 }
                 catch (DecoderFallbackException)
                 {
