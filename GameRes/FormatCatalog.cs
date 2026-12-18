@@ -30,7 +30,9 @@ using System.ComponentModel.Composition.Hosting;
 using System.IO;
 using System.Linq;
 using GameRes.Collections;
+#if !NET10_0_OR_GREATER
 using System.Runtime.Serialization.Formatters.Binary;
+#endif
 using GameRes.Compression;
 using System.Threading;
 using System.Text;
@@ -75,7 +77,11 @@ namespace GameRes
         }
 
         public int CurrentSchemeVersion { get; private set; }
+#if NET10_0_OR_GREATER
+        public string          SchemeID { get { return "GARbroMP"; } }
+#else
         public string          SchemeID { get { return "GARbroDB"; } }
+#endif
         public string  AssemblyLocation { get; private set; }
         public string     DataDirectory { get { return m_gamedata_dir.Value; } }
 
@@ -333,13 +339,23 @@ namespace GameRes
 
         public void DeserializeScheme (Stream input)
         {
+#if NET10_0_OR_GREATER
+            using var upgraded = LegacySchemeReader.TryUpgrade (input, hibiki: false);
+            input = upgraded ?? input;
+#endif
             int version = GetSerializedSchemeVersion (input);
             if (version <= CurrentSchemeVersion)
                 return;
+#if !NET10_0_OR_GREATER
             using (var zs = new ZLibStream (input, CompressionMode.Decompress, true))
+#endif
             {
+#if NET10_0_OR_GREATER
+                var db = SchemeCodec.Read (input, version);
+#else
                 var bin = new BinaryFormatter();
                 var db = (SchemeDataBase)bin.Deserialize (zs);
+#endif
 
                 foreach (var format in Formats)
                 {
@@ -373,6 +389,9 @@ namespace GameRes
 
         public void SerializeScheme (Stream output, SchemeDataBase db)
         {
+#if NET10_0_OR_GREATER
+            SchemeCodec.Write (output, SchemeID, db);
+#else
             using (var writer = new BinaryWriter (output, System.Text.Encoding.UTF8, true))
             {
                 writer.Write (SchemeID.ToCharArray());
@@ -381,6 +400,7 @@ namespace GameRes
             var bin = new BinaryFormatter();
             using (var zs = new ZLibStream (output, CompressionMode.Compress, true))
                 bin.Serialize (zs, db);
+#endif
         }
 
         public int GetSerializedSchemeVersion (Stream input)

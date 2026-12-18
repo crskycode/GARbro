@@ -1,0 +1,24 @@
+name: .NET 10 desktop, plugins and tools
+on:
+  push:
+    branches:
+      - net10-migration
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore GARbro.Net10.sln --locked-mode
+      - run: dotnet build GARbro.Net10.sln -c Release --no-restore -bl:net10.binlog
+      - name: Publish the isolated WPF application
+        run: dotnet publish GUI/GARbro.GUI.Net10.csproj -c Release --no-restore -o ./bin/Net10-Desktop
+      - name: Upload Windows x64 desktop build
+        uses: actions/upload-artifact@v7
+        with:
+          name: GARbro-Net10-win-x64
+          path: ./bin/Net10-Desktop/
+          if-no-files-found: error

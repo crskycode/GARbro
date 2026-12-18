@@ -667,7 +667,11 @@ NextEntry:
                 throw new FileSizeException();
 
             using (var map = MemoryMappedFile.CreateFromFile (file, null, 0,
-                    MemoryMappedFileAccess.Read, null, HandleInheritability.None, true))
+                    MemoryMappedFileAccess.Read,
+#if !NET10_0_OR_GREATER
+                    null,
+#endif
+                    HandleInheritability.None, true))
             {
                 uint unpacked_size    = (uint)file.Length;
                 xp3entry.UnpackedSize = (uint)unpacked_size;

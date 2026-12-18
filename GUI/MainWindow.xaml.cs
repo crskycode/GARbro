@@ -1094,7 +1094,13 @@ namespace GARbro.GUI
                 try
                 {
                     string name = Path.Combine (CurrentPath, entry.Name);
+#if NET10_0_OR_GREATER
+                    // .NET defaults to starting the executable directly. Never search the browsed folder.
+                    string explorer = Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.Windows), "explorer.exe");
+                    Process.Start (explorer, "/select,\"" + name + "\"");
+#else
                     Process.Start ("explorer.exe", "/select,"+name);
+#endif
                 }
                 catch (Exception X)
                 {

@@ -67,7 +67,11 @@ namespace GameRes.Formats.Adobe
                     length >>= 1;
                     if (0 == length)
                         break;
+#if NET10_0_OR_GREATER
+                    index.ReadExactly (name_buffer, 0, length);
+#else
                     index.Read (name_buffer, 0, length);
+#endif
                     var name = Encoding.UTF8.GetString (name_buffer, 0, length);
                     if (0x09 != index.ReadUInt8() ||
                         0x05 != index.ReadUInt8() ||

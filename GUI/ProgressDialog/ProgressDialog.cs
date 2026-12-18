@@ -121,7 +121,7 @@ namespace GARbro.GUI
         ///   is to use the <see cref="ReportProgress(int,string,string)"/> method.
         /// </para>
         /// </remarks>
-        [Localizable(true), Category("Appearance"), Description("A short description of the operation being carried out.")]
+        [Localizable(true), Category("Appearance"), Description("A short description of the operation being carried out."), DefaultValue("")]
         public string Text
         {
             get { return _text ?? string.Empty; }

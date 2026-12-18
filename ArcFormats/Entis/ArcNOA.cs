@@ -263,7 +263,7 @@ namespace GameRes.Formats.Entis
             var buffer = new byte[input.Length];
             input.Read(buffer, 0, (int)input.Length);
 
-            var buffer_span  = MemoryMarshal.Cast<byte, uint> (buffer);
+            var buffer_span  = MemoryMarshal.Cast<byte, uint> (buffer.AsSpan());
             var xor_key_span = MemoryMarshal.Cast<byte, uint> (xor_key_map);
 
             for (int i = 0; i < buffer_span.Length; i += xor_key_span.Length)

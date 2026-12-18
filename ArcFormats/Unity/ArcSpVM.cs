@@ -28,8 +28,10 @@ using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.IO;
 using System.Linq;
+#if !NET10_0_OR_GREATER
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Formatters.Binary;
+#endif
 
 namespace GameRes.Formats.Unity
 {
@@ -52,8 +54,12 @@ namespace GameRes.Formats.Unity
                 return null;
             using (var inf = VFS.OpenStream (inf_name))
             {
+#if NET10_0_OR_GREATER
+                var list = SpVmIndex.Read (inf, file.MaxOffset);
+#else
                 var bin = new BinaryFormatter { Binder = new SpTypeBinder() };
                 var list = bin.Deserialize (inf) as List<LinkerInfo>;
+#endif
                 if (null == list || 0 == list.Count)
                     return null;
                 var base_name = Path.GetFileNameWithoutExtension (file.Name);
@@ -78,6 +84,7 @@ namespace GameRes.Formats.Unity
         public int      size { get; set; }
     }
 
+#if !NET10_0_OR_GREATER
     internal class SpTypeBinder : SerializationBinder
     {
         public override Type BindToType (string assemblyName, string typeName)
@@ -93,4 +100,5 @@ namespace GameRes.Formats.Unity
             return null;
         }
     }
+#endif
 }

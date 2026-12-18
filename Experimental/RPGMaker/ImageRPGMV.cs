@@ -28,7 +28,11 @@ using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.IO;
 using System.Text;
+#if NET10_0_OR_GREATER
+using System.Text.Json;
+#else
 using System.Web.Script.Serialization;
+#endif
 
 namespace GameRes.Formats.RPGMaker
 {
@@ -129,6 +133,17 @@ namespace GameRes.Formats.RPGMaker
         static byte[] ParseSystemJson (string filename)
         {
             var json = File.ReadAllText (filename, Encoding.UTF8);
+#if NET10_0_OR_GREATER
+            // Keep JavaScriptSerializer's default character and nesting limits.
+            if (json.Length > 2097152)
+                throw new System.ArgumentException ("System.json exceeds the size limit");
+            using var document = JsonDocument.Parse (json, new JsonDocumentOptions { MaxDepth = 100 });
+            var sys = document.RootElement;
+            if (sys.ValueKind != JsonValueKind.Object || !sys.TryGetProperty ("encryptionKey", out var value)
+                || value.ValueKind != JsonValueKind.String)
+                return null;
+            var key = value.GetString();
+#else
             var serializer = new JavaScriptSerializer();
             var sys = serializer.DeserializeObject (json) as IDictionary;
             if (null == sys)
@@ -136,6 +151,7 @@ namespace GameRes.Formats.RPGMaker
             var key = sys["encryptionKey"] as string;
             if (null == key)
                 return null;
+#endif
             return GetKeyFromString (key);
         }
 

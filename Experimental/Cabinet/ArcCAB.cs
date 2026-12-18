@@ -27,7 +27,11 @@ using System;
 using System.ComponentModel.Composition;
 using System.IO;
 using System.Linq;
+#if NET10_0_OR_GREATER
+using WixToolset.Dtf.Compression.Cab;
+#else
 using Microsoft.Deployment.Compression.Cab;
+#endif
 
 namespace GameRes.Formats.Microsoft
 {

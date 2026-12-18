@@ -1,0 +1,80 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\build\Net10.props" />
+  <PropertyGroup>
+    <RootNamespace>GameRes</RootNamespace>
+    <AssemblyName>GameRes</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Formats.Nrbf" Version="11.0.1" />
+    <PackageReference Include="MessagePack" Version="4.1.1" />
+    <PackageReference Include="K4os.Compression.LZ4" Version="1.3.10" />
+    <PackageReference Include="NAudio" Version="2.4.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ArcFile.cs" />
+    <Compile Include="ArchiveFormat.cs" />
+    <Compile Include="ArcStream.cs" />
+    <Compile Include="ArcView.cs" />
+    <Compile Include="Audio.cs" />
+    <Compile Include="AudioWAV.cs" />
+    <Compile Include="BinaryStream.cs" />
+    <Compile Include="ByteArray.cs" />
+    <Compile Include="Checksum.cs" />
+    <Compile Include="FileSystem.cs" />
+    <Compile Include="FormatCatalog.cs" />
+    <Compile Include="GameRes.cs" />
+    <Compile Include="Image.cs" />
+    <Compile Include="ImageBMP.cs" />
+    <Compile Include="ImageDecoder.cs" />
+    <Compile Include="ImageJPEG.cs" />
+    <Compile Include="ImagePNG.cs" />
+    <Compile Include="ImageTGA.cs" />
+    <Compile Include="ImageTIFF.cs" />
+    <Compile Include="MultiDict.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="ResourceSettings.cs" />
+    <Compile Include="ScriptText.cs" />
+    <Compile Include="Properties\Settings.cs" />
+    <Compile Include="Strings\garStrings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>garStrings.resx</DependentUpon>
+    </Compile>
+    <Compile Include="StructSerialization.cs" />
+    <Compile Include="Utility.cs" />
+    <Compile Include="ZLibStream.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Strings\garStrings.ja-JP.resx" />
+    <EmbeddedResource Include="Strings\garStrings.ko-KR.resx" />
+    <EmbeddedResource Include="Strings\garStrings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>garStrings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Strings\garStrings.ru-RU.resx" />
+    <EmbeddedResource Include="Strings\garStrings.zh-Hans.resx" />
+    <EmbeddedResource Include="Strings\garStrings.zh-Hant.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Properties\Settings.settings">
+      <Generator>PublicSettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Net10\Startup.cs" />
+    <Compile Include="Net10\LegacySchemeReader.cs" />
+    <Compile Include="Net10\SchemeCodec.cs" />
+    <Compile Include="Net10\SchemeGraph.cs" />
+  </ItemGroup>
+</Project>

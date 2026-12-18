@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\build\Net10.props" />
+  <PropertyGroup>
+    <RootNamespace>GameRes.Extra</RootNamespace>
+    <AssemblyName>ArcExtra</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ArcFormats\ArcFormats.Net10.csproj" />
+    <ProjectReference Include="..\GameRes\GameRes.Net10.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Concentus" Version="2.2.3" />
+    <PackageReference Include="Concentus.Oggfile" Version="1.0.7" />
+    <PackageReference Include="WixToolset.Dtf.Compression.Cab" Version="5.0.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="SharpZipLib" Version="1.4.2" />
+    <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <PackageReference Include="ZstdSharp.Port" Version="0.9.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="x64\libwebp.dll"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Keep the original MEF order and consume the checked-in GPLEX/GPPG sources. -->
+  <ItemGroup>
+    <Compile Include="Artemis\ImageIPT.cs" />
+    <Compile Include="Cabinet\ArcCAB.cs" />
+    <Compile Include="CatSystem\ArcIRIS.cs" />
+    <Compile Include="CatSystem\ImageATX.cs" />
+    <Compile Include="CellWorks\ArcDB.cs" />
+    <Compile Include="Artemis\GplexBuffers.cs" />
+    <Compile Include="Microsoft\ArcEXE.cs" />
+    <Compile Include="Microsoft\ArcNE.cs" />
+    <Compile Include="Opus\AudioOPUS.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RPGMaker\ArcRGSS.cs" />
+    <Compile Include="RPGMaker\AudioRPGMV.cs" />
+    <Compile Include="RPGMaker\ImageRPGMV.cs" />
+    <Compile Include="Artemis\ShiftReduceParserCode.cs" />
+    <Compile Include="SakanaGL\ArcSX.cs" />
+    <Compile Include="WebP\ImageWEBP.cs" />
+    <Compile Include="Artemis\IPT.Parser.cs" />
+    <Compile Include="Artemis\IPT.Parser.Generated.cs" />
+    <Compile Include="Artemis\IPT.Scanner.cs" />
+    <Compile Include="Artemis\IPT.Scanner.Generated.cs" />
+  </ItemGroup>
+</Project>
