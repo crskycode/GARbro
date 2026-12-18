@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Configurations>Debug;Release;Prerelease</Configurations>
+    <Platforms>x64</Platforms>
+    <Platform>x64</Platform>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <!-- Keep the paths used by the desktop tests and CI. -->
+    <AppendPlatformToOutputPath>false</AppendPlatformToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <Target Name="ValidateNet10Architecture" BeforeTargets="PrepareForBuild"
+          Condition="'$(Platform)' != 'x64' Or '$(PlatformTarget)' != 'x64' Or '$(RuntimeIdentifier)' != 'win-x64'">
+    <Error Text="GARbro .NET 10 supports only x64 Windows (Platform=x64, PlatformTarget=x64, RuntimeIdentifier=win-x64)." />
+  </Target>
+</Project>

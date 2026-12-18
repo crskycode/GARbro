@@ -80,15 +80,23 @@ namespace GARbro.GUI
                 InitPath = Directory.GetCurrentDirectory();
 
             DeserializeScheme (Path.Combine (FormatCatalog.Instance.DataDirectory, FormatsDat));
+#if NET10_0_OR_GREATER
+            UpdateDatabase.LoadLocal (GetLocalAppDataFolder());
+#else
             DeserializeScheme (Path.Combine (GetLocalAppDataFolder(), FormatsDat));
+#endif
         }
 
         public string GetLocalAppDataFolder ()
         {
+#if NET10_0_OR_GREATER
+            return ProfileDirectory;
+#else
             string local_app_data = Environment.GetFolderPath (Environment.SpecialFolder.LocalApplicationData);
             var attribs = Assembly.GetExecutingAssembly().GetCustomAttributes (typeof(AssemblyCompanyAttribute), false);
             string company = attribs.Length > 0 ? ((AssemblyCompanyAttribute)attribs[0]).Company : "";
             return Path.Combine (local_app_data, company, Name);
+#endif
         }
 
         public void DeserializeScheme (string scheme_file)
@@ -147,7 +155,13 @@ namespace GARbro.GUI
             {
                 if (uri.IsAbsoluteUri)
                 {
+#if NET10_0_OR_GREATER
+                    if (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp)
+                        return false;
+                    Process.Start (new ProcessStartInfo (uri.AbsoluteUri) { UseShellExecute = true });
+#else
                     Process.Start (new ProcessStartInfo (uri.AbsoluteUri));
+#endif
                     return true;
                 }
                 else

@@ -12,7 +12,7 @@ jobs:
         uses: microsoft/setup-msbuild@v2
       # Restore NuGet packages
       - name: Restore
-        run: nuget restore
+        run: nuget restore GARbro.sln
       # Build the solution
       - name: Build
         run: msbuild /p:Configuration=Release /p:Platform="Any CPU" GARbro.sln

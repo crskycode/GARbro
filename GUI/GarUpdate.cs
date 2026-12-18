@@ -40,6 +40,13 @@ namespace GARbro.GUI
 {
     public partial class MainWindow : Window
     {
+#if NET10_0_OR_GREATER
+        // The legacy feed serves a different database format and has no trusted
+        // release digest. Keep the command disabled until a new feed is approved.
+        private void InitUpdatesChecker () { }
+        public void CanExecuteUpdate (object sender, CanExecuteRoutedEventArgs e) => e.CanExecute = false;
+        private void CheckUpdatesExec (object sender, ExecutedRoutedEventArgs e) { }
+#else
         GarUpdate m_updater;
 
         private void InitUpdatesChecker ()
@@ -62,6 +69,7 @@ namespace GARbro.GUI
         {
             m_updater.Execute (e.Parameter);
         }
+#endif
     }
 
     public class GarUpdateInfo
@@ -128,6 +136,7 @@ namespace GARbro.GUI
         public IDictionary<string, Version> Assemblies { get; set; }
     }
 
+#if !NET10_0_OR_GREATER
     internal sealed class GarUpdate : ICommand, IDisposable
     {
         private readonly MainWindow     m_main;
@@ -319,4 +328,5 @@ namespace GARbro.GUI
             return request;
         }
     }
+#endif
 }

@@ -1,0 +1,80 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameRes.Net10", "GameRes\GameRes.Net10.csproj", "{3E5D33CD-C431-4DC6-9053-84AFCE4EA3E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Net20.Net10", "Net20\Net20.Net10.csproj", "{C96F73DA-ECC5-4BF3-99DB-766213B164C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GARbro.Console.Net10", "Console\GARbro.Console.Net10.csproj", "{6A8557D9-504F-423D-AA61-EA972156D65D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Image.Convert.Net10", "Image.Convert\Image.Convert.Net10.csproj", "{6C85A899-0AC2-43B6-B5E0-9C260F8ACAC5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArcFormats.Net10", "ArcFormats\ArcFormats.Net10.csproj", "{F6E599AE-E43A-40F9-9CE6-83479902B7CA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Legacy.Net10", "Legacy\Legacy.Net10.csproj", "{FB4B8157-2187-4DA1-B191-85FC4E904EA1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Experimental.Net10", "Experimental\Experimental.Net10.csproj", "{D3C949E4-D07D-4DCF-99EF-777D82673604}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GARbro.GUI.Net10", "GUI\GARbro.GUI.Net10.csproj", "{93D77175-28BF-4720-85B6-4561FDBE4D94}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+		Prerelease|x64 = Prerelease|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3E5D33CD-C431-4DC6-9053-84AFCE4EA3E7}.Debug|x64.ActiveCfg = Debug|x64
+		{3E5D33CD-C431-4DC6-9053-84AFCE4EA3E7}.Debug|x64.Build.0 = Debug|x64
+		{3E5D33CD-C431-4DC6-9053-84AFCE4EA3E7}.Release|x64.ActiveCfg = Release|x64
+		{3E5D33CD-C431-4DC6-9053-84AFCE4EA3E7}.Release|x64.Build.0 = Release|x64
+		{3E5D33CD-C431-4DC6-9053-84AFCE4EA3E7}.Prerelease|x64.ActiveCfg = Prerelease|x64
+		{3E5D33CD-C431-4DC6-9053-84AFCE4EA3E7}.Prerelease|x64.Build.0 = Prerelease|x64
+		{C96F73DA-ECC5-4BF3-99DB-766213B164C0}.Debug|x64.ActiveCfg = Debug|x64
+		{C96F73DA-ECC5-4BF3-99DB-766213B164C0}.Debug|x64.Build.0 = Debug|x64
+		{C96F73DA-ECC5-4BF3-99DB-766213B164C0}.Release|x64.ActiveCfg = Release|x64
+		{C96F73DA-ECC5-4BF3-99DB-766213B164C0}.Release|x64.Build.0 = Release|x64
+		{C96F73DA-ECC5-4BF3-99DB-766213B164C0}.Prerelease|x64.ActiveCfg = Prerelease|x64
+		{C96F73DA-ECC5-4BF3-99DB-766213B164C0}.Prerelease|x64.Build.0 = Prerelease|x64
+		{6A8557D9-504F-423D-AA61-EA972156D65D}.Debug|x64.ActiveCfg = Debug|x64
+		{6A8557D9-504F-423D-AA61-EA972156D65D}.Debug|x64.Build.0 = Debug|x64
+		{6A8557D9-504F-423D-AA61-EA972156D65D}.Release|x64.ActiveCfg = Release|x64
+		{6A8557D9-504F-423D-AA61-EA972156D65D}.Release|x64.Build.0 = Release|x64
+		{6A8557D9-504F-423D-AA61-EA972156D65D}.Prerelease|x64.ActiveCfg = Prerelease|x64
+		{6A8557D9-504F-423D-AA61-EA972156D65D}.Prerelease|x64.Build.0 = Prerelease|x64
+		{6C85A899-0AC2-43B6-B5E0-9C260F8ACAC5}.Debug|x64.ActiveCfg = Debug|x64
+		{6C85A899-0AC2-43B6-B5E0-9C260F8ACAC5}.Debug|x64.Build.0 = Debug|x64
+		{6C85A899-0AC2-43B6-B5E0-9C260F8ACAC5}.Release|x64.ActiveCfg = Release|x64
+		{6C85A899-0AC2-43B6-B5E0-9C260F8ACAC5}.Release|x64.Build.0 = Release|x64
+		{6C85A899-0AC2-43B6-B5E0-9C260F8ACAC5}.Prerelease|x64.ActiveCfg = Prerelease|x64
+		{6C85A899-0AC2-43B6-B5E0-9C260F8ACAC5}.Prerelease|x64.Build.0 = Prerelease|x64
+		{F6E599AE-E43A-40F9-9CE6-83479902B7CA}.Debug|x64.ActiveCfg = Debug|x64
+		{F6E599AE-E43A-40F9-9CE6-83479902B7CA}.Debug|x64.Build.0 = Debug|x64
+		{F6E599AE-E43A-40F9-9CE6-83479902B7CA}.Release|x64.ActiveCfg = Release|x64
+		{F6E599AE-E43A-40F9-9CE6-83479902B7CA}.Release|x64.Build.0 = Release|x64
+		{F6E599AE-E43A-40F9-9CE6-83479902B7CA}.Prerelease|x64.ActiveCfg = Prerelease|x64
+		{F6E599AE-E43A-40F9-9CE6-83479902B7CA}.Prerelease|x64.Build.0 = Prerelease|x64
+		{FB4B8157-2187-4DA1-B191-85FC4E904EA1}.Debug|x64.ActiveCfg = Debug|x64
+		{FB4B8157-2187-4DA1-B191-85FC4E904EA1}.Debug|x64.Build.0 = Debug|x64
+		{FB4B8157-2187-4DA1-B191-85FC4E904EA1}.Release|x64.ActiveCfg = Release|x64
+		{FB4B8157-2187-4DA1-B191-85FC4E904EA1}.Release|x64.Build.0 = Release|x64
+		{FB4B8157-2187-4DA1-B191-85FC4E904EA1}.Prerelease|x64.ActiveCfg = Prerelease|x64
+		{FB4B8157-2187-4DA1-B191-85FC4E904EA1}.Prerelease|x64.Build.0 = Prerelease|x64
+		{D3C949E4-D07D-4DCF-99EF-777D82673604}.Debug|x64.ActiveCfg = Debug|x64
+		{D3C949E4-D07D-4DCF-99EF-777D82673604}.Debug|x64.Build.0 = Debug|x64
+		{D3C949E4-D07D-4DCF-99EF-777D82673604}.Release|x64.ActiveCfg = Release|x64
+		{D3C949E4-D07D-4DCF-99EF-777D82673604}.Release|x64.Build.0 = Release|x64
+		{D3C949E4-D07D-4DCF-99EF-777D82673604}.Prerelease|x64.ActiveCfg = Prerelease|x64
+		{D3C949E4-D07D-4DCF-99EF-777D82673604}.Prerelease|x64.Build.0 = Prerelease|x64
+		{93D77175-28BF-4720-85B6-4561FDBE4D94}.Debug|x64.ActiveCfg = Debug|x64
+		{93D77175-28BF-4720-85B6-4561FDBE4D94}.Debug|x64.Build.0 = Debug|x64
+		{93D77175-28BF-4720-85B6-4561FDBE4D94}.Release|x64.ActiveCfg = Release|x64
+		{93D77175-28BF-4720-85B6-4561FDBE4D94}.Release|x64.Build.0 = Release|x64
+		{93D77175-28BF-4720-85B6-4561FDBE4D94}.Prerelease|x64.ActiveCfg = Prerelease|x64
+		{93D77175-28BF-4720-85B6-4561FDBE4D94}.Prerelease|x64.Build.0 = Prerelease|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
