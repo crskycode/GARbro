@@ -101,10 +101,10 @@ namespace GARbro.GUI
 
         internal static IEnumerable<Encoding> GetEncodingList (bool exclude_utf16 = false)
         {
-            var list = new HashSet<Encoding>();
+            var list = new List<Encoding>();
             try 
             {
-                list.Add(Encoding.Default);
+                list.Add (Encoding.GetEncoding (0));
                 var oem = CultureInfo.CurrentCulture.TextInfo.OEMCodePage;
                 list.Add(Encoding.GetEncoding(oem));
             } 
@@ -123,7 +123,9 @@ namespace GARbro.GUI
                 list.Add (Encoding.Unicode);
                 list.Add (Encoding.BigEndianUnicode);
             }
-            return list;
+            // The picker binds by code page. Prefer explicit entries such as
+            // Encoding.UTF8 over a BOM-less UTF-8 returned for the system default.
+            return list.GroupBy (enc => enc.CodePage).Select (group => group.Last()).ToList();
         }
  
         private void OnEncodingSelect (object sender, SelectionChangedEventArgs e)
