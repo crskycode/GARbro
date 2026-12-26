@@ -130,7 +130,7 @@ namespace GameRes
             m_should_dispose = !leave_open;
             if (!m_source.CanSeek)
             {
-                m_buffer_end = m_source.Read (m_buffer, 0, 4);
+                m_buffer_end = ReadUpTo (m_source, m_buffer, 0, 4);
                 uint signature = LittleEndian.ToUInt32 (m_buffer, 0);
                 m_signature = new Lazy<uint> (() => signature);
             }
@@ -214,7 +214,7 @@ namespace GameRes
                 if (null == m_header || m_header.Length < size)
                     Array.Resize (ref m_header, (size + 0xF) & ~0xF);
                 Position = m_header_size;
-                m_header_size += Read (m_header, m_header_size, size - m_header_size);
+                m_header_size += ReadUpTo (this, m_header, m_header_size, size - m_header_size);
             }
             if (size > m_header_size)
             {
@@ -223,6 +223,20 @@ namespace GameRes
             }
             Position = size;
             return new CowArray<byte> (m_header, 0, size);
+        }
+
+        // Decompression streams can return a short read before reaching EOF.
+        private static int ReadUpTo (Stream input, byte[] buffer, int offset, int count)
+        {
+            int total = 0;
+            while (total < count)
+            {
+                int read = input.Read (buffer, offset + total, count - total);
+                if (read == 0)
+                    break;
+                total += read;
+            }
+            return total;
         }
 
         private int FillBuffer (int count)
@@ -246,7 +260,7 @@ namespace GameRes
                 m_buffer_pos = 0;
                 m_buffer_end = cached;
             }
-            m_buffer_end += m_source.Read (m_buffer, m_buffer_end, count - cached);
+            m_buffer_end += ReadUpTo (m_source, m_buffer, m_buffer_end, count - cached);
             return Math.Min (count, m_buffer_end - m_buffer_pos);
         }
 
@@ -372,7 +386,7 @@ namespace GameRes
                 count -= cached;
             }
             if (count > 0)
-                pos += m_source.Read (buffer, pos, count);
+                pos += ReadUpTo (m_source, buffer, pos, count);
             if (pos < buffer.Length)
             {
                 var copy = new byte[pos];
