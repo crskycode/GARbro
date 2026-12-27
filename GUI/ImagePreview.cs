@@ -104,7 +104,7 @@ namespace GARbro.GUI
             var list = new HashSet<Encoding>();
             try 
             {
-                list.Add(Encoding.Default);
+                list.Add(Encoding.GetEncoding(0));
                 var oem = CultureInfo.CurrentCulture.TextInfo.OEMCodePage;
                 list.Add(Encoding.GetEncoding(oem));
             } 
