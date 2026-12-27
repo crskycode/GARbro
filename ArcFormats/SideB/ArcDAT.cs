@@ -72,6 +72,11 @@ namespace GameRes.Formats.AttacheCase
             var iv = file.View.ReadBytes (0x20, 32);
 
             var dir = new List<Entry> ();
+#if NET10_0_OR_GREATER
+            using (var enc = file.CreateStream (0x40))
+            using (var dec = SideBStream.Open (enc, key, iv))
+            {
+#else
             using (var aes = Rijndael.Create())
             {
                 aes.BlockSize = 256;
@@ -82,9 +87,14 @@ namespace GameRes.Formats.AttacheCase
 
                 using (var enc = file.CreateStream (0x40))
                 using (var dec = new InputCryptoStream (enc, aes.CreateDecryptor()))
+#endif
                 {
                     var info = new byte[header_size];
+#if NET10_0_OR_GREATER
+                    dec.ReadExactly (info);
+#else
                     dec.Read (info, 0, info.Length);
+#endif
                     string info_str = Encoding.UTF8.GetString (info);
                     var matches = Regex.Matches (info_str, @"^U_\d+:([^\t]*)\t(\d*)\t", RegexOptions.Multiline);
                     uint offset = 0;
@@ -110,6 +120,10 @@ namespace GameRes.Formats.AttacheCase
         public override Stream OpenEntry (ArcFile arc, Entry entry)
         {
             var aarc = arc as AtcArchive;
+#if NET10_0_OR_GREATER
+            {
+                Stream input = SideBStream.Open (aarc.File.CreateStream (aarc.DataOffset), aarc.Key, aarc.IV);
+#else
             using (var aes = Rijndael.Create())
             {
                 aes.BlockSize = 256;
@@ -120,6 +134,7 @@ namespace GameRes.Formats.AttacheCase
 
                 Stream input = aarc.File.CreateStream (aarc.DataOffset);
                 input = new InputCryptoStream (input, aes.CreateDecryptor());
+#endif
                 input = new ZLibStream (input, CompressionMode.Decompress);
                 StreamSkip (input, (int)entry.Offset);
                 return new LimitStream (input, entry.Size);

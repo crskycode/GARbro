@@ -30,8 +30,6 @@ using System.ComponentModel.Composition.Hosting;
 using System.IO;
 using System.Linq;
 using GameRes.Collections;
-using System.Runtime.Serialization.Formatters.Binary;
-using GameRes.Compression;
 using System.Threading;
 using System.Text;
 using Newtonsoft.Json;
@@ -75,7 +73,7 @@ namespace GameRes
         }
 
         public int CurrentSchemeVersion { get; private set; }
-        public string          SchemeID { get { return "GARbroDB"; } }
+        public string          SchemeID { get { return "GARbroMP"; } }
         public string  AssemblyLocation { get; private set; }
         public string     DataDirectory { get { return m_gamedata_dir.Value; } }
 
@@ -336,21 +334,15 @@ namespace GameRes
             int version = GetSerializedSchemeVersion (input);
             if (version <= CurrentSchemeVersion)
                 return;
-            using (var zs = new ZLibStream (input, CompressionMode.Decompress, true))
+            var db = SchemeCodec.Read (input, version);
+            foreach (var format in Formats)
             {
-                var bin = new BinaryFormatter();
-                var db = (SchemeDataBase)bin.Deserialize (zs);
-
-                foreach (var format in Formats)
-                {
-                    ResourceScheme scheme;
-                    if (db.SchemeMap.TryGetValue (format.Tag, out scheme))
-                        format.Scheme = scheme;
-                }
-                CurrentSchemeVersion = db.Version;
-                if (db.GameMap != null)
-                    m_game_map = db.GameMap;
+                if (db.SchemeMap.TryGetValue (format.Tag, out var scheme))
+                    format.Scheme = scheme;
             }
+            CurrentSchemeVersion = db.Version;
+            if (db.GameMap != null)
+                m_game_map = db.GameMap;
         }
 
         public void SerializeScheme (Stream output, HashSet<string> excluded = null)
@@ -373,14 +365,7 @@ namespace GameRes
 
         public void SerializeScheme (Stream output, SchemeDataBase db)
         {
-            using (var writer = new BinaryWriter (output, System.Text.Encoding.UTF8, true))
-            {
-                writer.Write (SchemeID.ToCharArray());
-                writer.Write (db.Version);
-            }
-            var bin = new BinaryFormatter();
-            using (var zs = new ZLibStream (output, CompressionMode.Compress, true))
-                bin.Serialize (zs, db);
+            SchemeCodec.Write (output, SchemeID, db);
         }
 
         public int GetSerializedSchemeVersion (Stream input)

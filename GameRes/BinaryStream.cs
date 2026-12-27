@@ -130,7 +130,7 @@ namespace GameRes
             m_should_dispose = !leave_open;
             if (!m_source.CanSeek)
             {
-                m_buffer_end = m_source.Read (m_buffer, 0, 4);
+                m_buffer_end = ReadSource (m_buffer, 0, 4);
                 uint signature = LittleEndian.ToUInt32 (m_buffer, 0);
                 m_signature = new Lazy<uint> (() => signature);
             }
@@ -225,6 +225,16 @@ namespace GameRes
             return new CowArray<byte> (m_header, 0, size);
         }
 
+        private int ReadSource (byte[] buffer, int offset, int count)
+        {
+#if NET10_0_OR_GREATER
+            return m_source.ReadAtLeast (buffer.AsSpan (offset, count),
+                                         count, throwOnEndOfStream: false);
+#else
+            return m_source.Read (buffer, offset, count);
+#endif
+        }
+
         private int FillBuffer (int count)
         {
             int cached = m_buffer_end - m_buffer_pos;
@@ -246,7 +256,7 @@ namespace GameRes
                 m_buffer_pos = 0;
                 m_buffer_end = cached;
             }
-            m_buffer_end += m_source.Read (m_buffer, m_buffer_end, count - cached);
+            m_buffer_end += ReadSource (m_buffer, m_buffer_end, count - cached);
             return Math.Min (count, m_buffer_end - m_buffer_pos);
         }
 
@@ -372,7 +382,7 @@ namespace GameRes
                 count -= cached;
             }
             if (count > 0)
-                pos += m_source.Read (buffer, pos, count);
+                pos += ReadSource (buffer, pos, count);
             if (pos < buffer.Length)
             {
                 var copy = new byte[pos];
@@ -411,7 +421,7 @@ namespace GameRes
             }
             if (count > 0)
             {
-                read += m_source.Read (buffer, offset, count);
+                read += ReadSource (buffer, offset, count);
             }
             return read;
         }

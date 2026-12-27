@@ -111,7 +111,7 @@ namespace JustView
 
         public Encoding GuessEncoding (Stream file)
         {
-            var enc = Encoding.Default;
+            var enc = Encoding.GetEncoding(0);
             if (3 == file.Read (m_test_buf, 0, 3))
             {
                 if (IsUTF8())

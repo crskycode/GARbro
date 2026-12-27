@@ -83,7 +83,12 @@ namespace GameRes.Formats.CellWorks
                 using (var input = new CryptoStream (enc, decryptor, CryptoStreamMode.Read))
                 {
                     var header = new byte[Math.Min (entry.Size, 0x100u)];
+#if NET10_0_OR_GREATER
+                    // CryptoStream may return only 240 of the 256 bytes before the final block.
+                    input.ReadAtLeast (header, header.Length, throwOnEndOfStream: false);
+#else
                     input.Read (header, 0, header.Length);
+#endif
                     if (entry.Size <= 0x100)
                         return new BinMemoryStream (header);
                     var rest = arc.File.CreateStream (entry.Offset+0x110, entry.Size-0x100);

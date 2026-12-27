@@ -55,7 +55,11 @@ namespace GameRes.Formats.Unity.Gx4Lib
         public override ArcFile TryOpen (ArcView file)
         {
             uint index_size = file.View.ReadUInt32 (0);
+#if NET10_0_OR_GREATER
+            if (index_size <= 12 || index_size > file.MaxOffset - 4)
+#else
             if (index_size <= 12 || index_size >= file.MaxOffset)
+#endif
                 return null;
             if (file.View.ReadInt32 (5) != 1 || file.View.ReadInt32 (9) != -1)
                 return null;
@@ -71,6 +75,12 @@ namespace GameRes.Formats.Unity.Gx4Lib
                 else if (index is PFImageHeaders)
                     type = "image";
                 uint data_offset = index_size + 4;
+#if NET10_0_OR_GREATER
+                // Net20 checks the relative ranges; only this caller knows the DAT length.
+                long available = file.MaxOffset - data_offset;
+                if (index.headers.Any (h => h.readStartBytePos > available - h.ByteLength))
+                    return null;
+#endif
                 var dir = index.headers.Select (h => new PackedEntry {
                     Name = h.FileName,
                     Type = type,

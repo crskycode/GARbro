@@ -209,7 +209,7 @@ namespace GameRes.Formats.NekoNyan
             uint rawFileEntryKey = 0u;
             uint rawFileNamesKey = 0u;
             {
-                Span<int> rawPkgInfoPack4 = MemoryMarshal.Cast<byte, int>(rawPkgInfo);
+                ReadOnlySpan<int> rawPkgInfoPack4 = MemoryMarshal.Cast<byte, int>(rawPkgInfo);
                 for (int i = 4; i < 255; ++i)
                 {
                     fileCount += rawPkgInfoPack4[i];
@@ -309,7 +309,7 @@ namespace GameRes.Formats.NekoNyan
             uint rawFileEntryKey = 0u;
             uint rawFileNamesKey = 0u;
             {
-                Span<int> rawPkgInfoPack4 = MemoryMarshal.Cast<byte, int>(rawPkgInfo);
+                ReadOnlySpan<int> rawPkgInfoPack4 = MemoryMarshal.Cast<byte, int>(rawPkgInfo);
                 for (int i = 3; i < 255; ++i)
                 {
                     fileCount += rawPkgInfoPack4[i];

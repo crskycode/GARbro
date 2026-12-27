@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\build\Net10.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <DisableWinExeOutputInference>true</DisableWinExeOutputInference>
+    <AssemblyName>Image.Convert</AssemblyName>
+    <RootNamespace>Image.Convert</RootNamespace>
+    <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <ProjectReference Include="..\GameRes\GameRes.Net10.csproj" />
+    <ProjectReference Include="..\ArcFormats\ArcFormats.Net10.csproj" />
+    <ProjectReference Include="..\Legacy\Legacy.Net10.csproj" />
+    <ProjectReference Include="..\Experimental\Experimental.Net10.csproj" />
+  </ItemGroup>
+</Project>

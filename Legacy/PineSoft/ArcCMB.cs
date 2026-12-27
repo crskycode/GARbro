@@ -40,6 +40,8 @@ namespace GameRes.Formats.PineSoft
         public override bool  IsHierarchic { get { return false; } }
         public override bool      CanWrite { get { return false; } }
 
+        public override ResourceScheme Scheme { get; set; }
+
         public override ArcFile TryOpen (ArcView file)
         {
             if (!file.Name.HasExtension (".cmb"))

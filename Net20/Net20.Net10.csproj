@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\build\Net10.props" />
+  <PropertyGroup>
+    <AssemblyName>Net20</AssemblyName>
+    <RootNamespace>GameRes.Net20</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Formats.Nrbf" Version="11.0.1" />
+    <Compile Include="Gx4Lib\PackageFile.Net10.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+</Project>

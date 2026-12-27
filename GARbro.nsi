@@ -60,6 +60,19 @@ Section "install"
     File "${RELEASE_DIR}\GameRes.dll"
     File "${RELEASE_DIR}\GameRes.dll.config"
     File "${RELEASE_DIR}\ICSharpCode.SharpZipLib.dll"
+    File "${RELEASE_DIR}\K4os.Compression.LZ4.dll"
+    File "${RELEASE_DIR}\MessagePack.dll"
+    File "${RELEASE_DIR}\Microsoft.Bcl.AsyncInterfaces.dll"
+    File "${RELEASE_DIR}\SerializerFoundation.dll"
+    File "${RELEASE_DIR}\System.Buffers.dll"
+    File "${RELEASE_DIR}\System.Collections.Immutable.dll"
+    File "${RELEASE_DIR}\System.IO.Pipelines.dll"
+    File "${RELEASE_DIR}\System.Memory.dll"
+    File "${RELEASE_DIR}\System.Numerics.Vectors.dll"
+    File "${RELEASE_DIR}\System.Runtime.CompilerServices.Unsafe.dll"
+    File "${RELEASE_DIR}\System.Text.Encodings.Web.dll"
+    File "${RELEASE_DIR}\System.Text.Json.dll"
+    File "${RELEASE_DIR}\System.Threading.Tasks.Extensions.dll"
     File "${RELEASE_DIR}\Microsoft.Deployment.Compression.dll"
     File "${RELEASE_DIR}\Microsoft.Deployment.Compression.Cab.dll"
     File "${RELEASE_DIR}\Microsoft.WindowsAPICodePack.dll"
@@ -117,6 +130,19 @@ Section "uninstall"
     Delete $INSTDIR\GameRes.dll
     Delete $INSTDIR\GameRes.dll.config
     Delete $INSTDIR\ICSharpCode.SharpZipLib.dll
+    Delete $INSTDIR\K4os.Compression.LZ4.dll
+    Delete $INSTDIR\MessagePack.dll
+    Delete $INSTDIR\Microsoft.Bcl.AsyncInterfaces.dll
+    Delete $INSTDIR\SerializerFoundation.dll
+    Delete $INSTDIR\System.Buffers.dll
+    Delete $INSTDIR\System.Collections.Immutable.dll
+    Delete $INSTDIR\System.IO.Pipelines.dll
+    Delete $INSTDIR\System.Memory.dll
+    Delete $INSTDIR\System.Numerics.Vectors.dll
+    Delete $INSTDIR\System.Runtime.CompilerServices.Unsafe.dll
+    Delete $INSTDIR\System.Text.Encodings.Web.dll
+    Delete $INSTDIR\System.Text.Json.dll
+    Delete $INSTDIR\System.Threading.Tasks.Extensions.dll
     Delete $INSTDIR\Microsoft.Deployment.Compression.dll
     Delete $INSTDIR\Microsoft.Deployment.Compression.Cab.dll
     Delete $INSTDIR\Microsoft.WindowsAPICodePack.dll

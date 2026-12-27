@@ -1,0 +1,7 @@
+<Project>
+  <!-- NuGet needs distinct project.assets.json files before individual projects are evaluated. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Net10'))">
+    <BaseIntermediateOutputPath>obj\Net10\</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin\Net10\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

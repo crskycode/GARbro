@@ -124,9 +124,8 @@ namespace GameRes.Formats.NitroPlus
                 aes.Key = key;
                 aes.IV = file.View.ReadBytes (8, 0x10);
                 uint index_size = file.View.ReadUInt32 (0x1C);
-                using (var decryptor = aes.CreateDecryptor())
                 using (var enc_index = file.CreateStream (0x20, index_size))
-                using (var dec_index = new CryptoStream (enc_index, decryptor, CryptoStreamMode.Read))
+                using (var dec_index = new InputCryptoStream (enc_index, aes.CreateDecryptor()))
                 using (var index = new ArcView.Reader (dec_index))
                 {
                     var dir = ReadIndex (index, count, file.MaxOffset);
@@ -544,7 +543,7 @@ namespace GameRes.Formats.NitroPlus
                     offset += read;
                     count -= read;
                 }
-                if (0 != count)
+                else // A short read does not mean the segment is exhausted.
                     NextSegment();
             }
             return total;

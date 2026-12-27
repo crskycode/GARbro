@@ -154,7 +154,12 @@ namespace GameRes.Compression
 
         public override int Read (byte[] buffer, int offset, int count)
         {
+#if NET10_0_OR_GREATER
+            // Match Framework DeflateStream: fill the request or return a short count at EOF.
+            return m_stream.ReadAtLeast (buffer.AsSpan (offset, count), count, throwOnEndOfStream: false);
+#else
             return m_stream.Read (buffer, offset, count);
+#endif
         }
 
         public override int ReadByte ()

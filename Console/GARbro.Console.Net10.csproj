@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\build\Net10.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <DisableWinExeOutputInference>true</DisableWinExeOutputInference>
+    <AssemblyName>GARbro.Console</AssemblyName>
+    <RootNamespace>GARbro</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ConsoleBrowser.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <ProjectReference Include="..\GameRes\GameRes.Net10.csproj" />
+    <ProjectReference Include="..\ArcFormats\ArcFormats.Net10.csproj" />
+    <ProjectReference Include="..\Legacy\Legacy.Net10.csproj" />
+    <ProjectReference Include="..\Experimental\Experimental.Net10.csproj" />
+  </ItemGroup>
+</Project>

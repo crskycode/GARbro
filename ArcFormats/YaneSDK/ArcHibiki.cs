@@ -29,7 +29,6 @@ using System.ComponentModel.Composition;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using GameRes.Utility;
 
 namespace GameRes.Formats.YaneSDK
@@ -188,10 +187,7 @@ namespace GameRes.Formats.YaneSDK
                 var dir = FormatCatalog.Instance.DataDirectory;
                 var scheme_file = Path.Combine (dir, SchemeFileName);
                 using (var input = File.OpenRead (scheme_file))
-                {
-                    var bin = new BinaryFormatter();
-                    return (HibikiScheme)bin.Deserialize (input);
-                }
+                    return GameRes.SchemeCodec.ReadHibiki<HibikiScheme> (input);
             }
             catch (Exception X)
             {

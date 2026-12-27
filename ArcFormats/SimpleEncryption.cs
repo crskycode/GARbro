@@ -144,6 +144,22 @@ namespace GameRes.Formats
             m_transform = transform;
         }
 
+#if NET10_0_OR_GREATER
+        // Framework CryptoStream filled synchronous reads unless it reached EOF.
+        public override int Read (byte[] buffer, int offset, int count)
+        {
+            int total = 0;
+            while (total < count)
+            {
+                int n = base.Read (buffer, offset + total, count - total);
+                if (n == 0)
+                    break;
+                total += n;
+            }
+            return total;
+        }
+#endif
+
         protected override void Dispose (bool disposing)
         {
             base.Dispose (disposing);

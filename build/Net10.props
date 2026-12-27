@@ -1,0 +1,14 @@
+<Project>
+  <Import Project="Net10.Windows.props" />
+  <PropertyGroup>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <NuGetLockFilePath>$(MSBuildProjectDirectory)\packages.net10.lock.json</NuGetLockFilePath>
+    <Optimize Condition="'$(Configuration)' == 'Prerelease'">true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Net10.Platform.cs" Link="Net10\Platform.cs" />
+  </ItemGroup>
+</Project>

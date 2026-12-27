@@ -30,7 +30,6 @@ using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.IO;
 using System.Linq;
-using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Windows.Navigation;
 using static GameRes.Formats.DxLib.Dx8Opener;
